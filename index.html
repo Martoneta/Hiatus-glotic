@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia d'exercicis · Hiatus glòtic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#10262B;
+    --teal:#0B3D3E;
+    --teal-light:#DCEAE8;
+    --paper:#F5F7F6;
+    --card:#FFFFFF;
+    --gold:#D9A441;
+    --coral:#E2725B;
+    --line:#D8E1DE;
+    --muted:#4C6560;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+  }
+  .wave-rule{
+    width:100%;
+    height:28px;
+    display:block;
+  }
+  header.hero{
+    background:linear-gradient(160deg,var(--teal) 0%, #124849 60%, #0B3D3E 100%);
+    color:#F5F7F6;
+    padding:64px 24px 48px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:radial-gradient(circle at 85% 20%, rgba(217,164,65,0.18), transparent 45%);
+    pointer-events:none;
+  }
+  .hero-inner{max-width:920px;margin:0 auto;position:relative;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:0 0 14px;
+  }
+  h1.title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(32px,5vw,52px);
+    line-height:1.08;
+    margin:0 0 18px;
+    max-width:16ch;
+  }
+  .hero p.lead{
+    font-size:17px;
+    max-width:60ch;
+    color:#CFE3DF;
+    margin:0 0 28px;
+  }
+  .breath-svg{width:100%;max-width:520px;height:auto;opacity:.9;margin-top:8px;}
+  .disclaimer{
+    background:rgba(226,114,91,0.14);
+    border:1px solid rgba(226,114,91,0.45);
+    border-radius:10px;
+    padding:16px 18px;
+    font-size:14px;
+    color:#F5F7F6;
+    max-width:640px;
+    margin-top:28px;
+  }
+  .disclaimer strong{color:var(--gold);}
+
+  main{max-width:920px;margin:0 auto;padding:56px 24px 100px;}
+
+  .weekly{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:28px 26px;
+    margin-bottom:56px;
+    box-shadow:0 1px 2px rgba(16,38,43,0.04);
+  }
+  .weekly h2{margin-top:0;}
+  table.weekly-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px;}
+  table.weekly-table th{
+    text-align:left;font-family:'IBM Plex Mono',monospace;font-size:11px;
+    text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
+    border-bottom:2px solid var(--teal);padding:8px 10px;
+  }
+  table.weekly-table td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+  table.weekly-table tr:last-child td{border-bottom:none;}
+  .badge{
+    display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;
+    background:var(--teal-light);color:var(--teal);padding:2px 8px;border-radius:20px;
+  }
+
+  section.exercise{
+    margin-bottom:64px;
+  }
+  .ex-head{
+    display:flex;align-items:flex-start;gap:18px;margin-bottom:6px;
+  }
+  .ex-icon{
+    flex:0 0 auto;width:56px;height:56px;border-radius:14px;
+    background:var(--teal-light);display:flex;align-items:center;justify-content:center;
+  }
+  .ex-icon svg{width:30px;height:30px;stroke:var(--teal);}
+  .ex-num{
+    font-family:'IBM Plex Mono',monospace;color:var(--gold);font-size:13px;letter-spacing:.06em;
+  }
+  h2.ex-title{
+    font-family:'Fraunces',serif;font-weight:600;font-size:26px;margin:2px 0 0;color:var(--teal);
+  }
+  p.ex-goal{
+    color:var(--muted);font-size:15px;margin:14px 0 20px;max-width:68ch;
+  }
+  .ex-meta{
+    display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;
+  }
+  .meta-chip{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
+    background:var(--card);border:1px solid var(--line);
+    padding:5px 10px;border-radius:8px;color:var(--ink);
+  }
+  .meta-chip b{color:var(--teal);}
+
+  table.steps{
+    width:100%;border-collapse:collapse;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    font-size:14.5px;
+  }
+  table.steps th{
+    text-align:left;background:var(--teal);color:#F5F7F6;
+    font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:11px;
+    text-transform:uppercase;letter-spacing:.05em;padding:10px 14px;
+  }
+  table.steps td{
+    padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;
+  }
+  table.steps tr:last-child td{border-bottom:none;}
+  table.steps td.step-n{
+    font-family:'IBM Plex Mono',monospace;color:var(--gold);font-weight:600;width:34px;
+  }
+  table.steps td.time{
+    font-family:'IBM Plex Mono',monospace;color:var(--teal);white-space:nowrap;font-weight:600;
+  }
+  .caution{
+    margin-top:14px;display:flex;gap:10px;background:rgba(226,114,91,0.09);
+    border-left:3px solid var(--coral);padding:12px 14px;border-radius:6px;font-size:13.5px;color:#5c342a;
+  }
+
+  .massage-diagrams{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;
+  }
+  .diagram-card{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 10px 10px;text-align:center;
+  }
+  .diagram-card svg{width:100%;height:auto;max-width:110px;}
+  .diagram-card .d-label{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--teal);
+    margin-top:8px;line-height:1.4;
+  }
+  .diagram-card .d-num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:18px;height:18px;border-radius:50%;background:var(--gold);color:#fff;
+    font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;margin-bottom:6px;
+  }
+  .diagram-legend{
+    display:flex;gap:22px;flex-wrap:wrap;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:10px 16px;margin-bottom:14px;font-size:12.5px;color:var(--muted);
+  }
+  .diagram-legend .leg-item{display:flex;align-items:center;gap:7px;}
+  .diagram-legend svg{width:24px;height:24px;flex:0 0 auto;}
+  @media (max-width:600px){
+    .massage-diagrams{grid-template-columns:repeat(2,1fr);}
+  }
+
+  .divider{
+    display:flex;align-items:center;gap:14px;margin:52px 0;color:var(--line);
+  }
+  .divider svg{flex:1;height:16px;width:100%;stroke:var(--line);}
+
+  footer{
+    text-align:center;padding:40px 24px 60px;color:var(--muted);font-size:13px;
+  }
+  footer a{color:var(--teal);}
+
+  @media (max-width:600px){
+    .ex-head{gap:12px;}
+    .ex-icon{width:46px;height:46px;}
+    h2.ex-title{font-size:21px;}
+    table.steps{font-size:13px;}
+    table.steps td, table.steps th{padding:9px 10px;}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#0B3D3E"/>
+    </marker>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Guia pràctica · logopèdia</p>
+    <h1 class="title">Exercicis per tancar el hiatus glòtic</h1>
+    <p class="lead">Set blocs de treball per millorar l'adducció de les cordes vocals, pensats per practicar a casa amb temps i sèries concretes.</p>
+
+    <svg class="breath-svg" viewBox="0 0 520 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 30 Q 20 5, 40 30 T 80 30 T 120 30 Q 140 -10 160 30 T 200 30 Q 210 45 220 30 T 260 30 T 300 30 Q 320 5 340 30 T 380 30 Q 390 50 400 30 T 440 30 T 480 30 Q 500 10 520 30" stroke="#D9A441" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+
+    <div class="disclaimer">
+      <strong>Abans de començar:</strong> aquesta guia és un suport de pràctica, no substitueix la valoració ni el seguiment d'un/a logopeda o otorinolaringòleg/a. Si teniu una paràlisi o paresi de corda vocal diagnosticada, feu els exercicis sota supervisió professional, especialment els d'empenta i els atacs glòtics durs.
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <div class="weekly">
+    <h2 style="font-family:'Fraunces',serif;color:var(--teal);margin-bottom:2px;">Planificació setmanal orientativa</h2>
+    <p style="color:var(--muted);font-size:14px;margin-top:6px;">Una possible distribució per no saturar la veu. Ajusteu segons fatiga o indicació del/de la professional.</p>
+    <table class="weekly-table">
+      <tr><th>Bloc</th><th>Freqüència</th><th>Moment del dia</th><th>Durada total</th></tr>
+      <tr><td>1 · Tracte vocal semiocluït (SOVT)</td><td><span class="badge">Diari</span></td><td>Matí i tarda</td><td>8–10 min / sessió</td></tr>
+      <tr><td>2 · Exercicis d'empenta (Froeschels)</td><td><span class="badge">3–4×/setm.</span></td><td>Amb supervisió</td><td>5 min</td></tr>
+      <tr><td>3 · Vocal Function Exercises</td><td><span class="badge">2×/dia</span></td><td>Matí i vespre</td><td>6–8 min / sessió</td></tr>
+      <tr><td>4 · Veu ressonant (LMRVT)</td><td><span class="badge">Diari</span></td><td>Qualsevol</td><td>10 min</td></tr>
+      <tr><td>5 · Treball respiratori</td><td><span class="badge">Diari</span></td><td>Abans dels altres blocs</td><td>5 min</td></tr>
+      <tr><td>6 · Massatge laringi manual</td><td><span class="badge">Diari</span></td><td>Abans de parlar/cantar</td><td>3–5 min</td></tr>
+      <tr><td>7 · Atacs glòtics durs controlats</td><td><span class="badge">Només si indicat</span></td><td>Sessió supervisada</td><td>2–3 min</td></tr>
+    </table>
+  </div>
+
+  <!-- 1. SOVT -->
+  <section class="exercise" id="sovt">
+    <div class="ex-head">
+      <div class="ex-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h11M15 12l3-3M15 12l3 3"/><circle cx="19" cy="12" r="2.2"/></svg>
+      </div>
+      <div>
+        <p class="ex-num">01</p>
+        <h2 class="ex-title">Tracte vocal semiocluït (SOVT)</h2>
+      </div>
+    </div>
+    <p class="ex-goal">Fonar a través d'una via estreta (canyeta, llavis o llengua vibrant, nasals) crea contrapressió que ajuda les cordes a acostar-se sense esforç ni hiperfunció.</p>
+    <div class="ex-meta">
+      <span class="meta-chip"><b>Freqüència:</b> 2×/dia</span>
+      <span class="meta-chip"><b>Durada:</b> 8–10 min</span>
+      <span class="meta-chip"><b>Material:</b> canyeta fina, got d'aigua (opcional)</span>
+    </div>
+    <table class="steps">
+      <tr><th>#</th><th>Exercici</th><th>Com fer-ho</th><th>Temps / repeticions</th></tr>
+      <tr><td class="step-n">1</td><td>Fonació amb canyeta a l'aire</td><td>Bufeu i fonau alhora a través d'una canyeta fina, so continu i relaxat, glissandos amunt i avall.</td><td class="time">5 sèries × 15 s</td></tr>
+      <tr><td class="step-n">2</td><td>Canyeta dins d'aigua</td><td>Submergiu la punta 2–3 cm en un got d'aigua i fonau creant bombolles constants.</td><td class="time">5 sèries × 20 s</td></tr>
+      <tr><td class="step-n">3</td><td>Vibració de llavis (lip trill)</td><td>Feu vibrar els llavis mentre emeteu so, amb glissandos ascendents i descendents.</td><td class="time">6 sèries × 10 s</td></tr>
+      <tr><td class="step-n">4</td><td>Vibració de llengua</td><td>Igual que l'anterior però fent vibrar la punta de la llengua (com un "erre" sostingut).</td><td class="time">6 sèries × 10 s</td></tr>
+      <tr><td class="step-n">5</td><td>Nasals sostingudes</td><td>Sostingueu /m/ o /n/ amb els llavis molt junts i sensació de vibració al nas i llavis.</td><td class="time">4 sèries × 15 s</td></tr>
+    </table>
+  </section>
+
+  <div class="divider"><svg viewBox="0 0 400 16" preserveAspectRatio="none"><path d="M0 8 H400" stroke-dasharray="1 8"/></svg></div>
+
+  <!-- 2. Empenta -->
+  <section class="exercise" id="empenta">
+    <div class="ex-head">
+      <div class="ex-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h6M9 12l-2-2M9 12l-2 2"/><path d="M21 12h-6M15 12l2-2M15 12l2 2"/></svg>
+      </div>
+      <div>
+        <p class="ex-num">02</p>
+        <h2 class="ex-title">Exercicis d'empenta (Froeschels)</h2>
+      </div>
+    </div>
+    <p class="ex-goal">Empènyer o estirar amb els braços mentre es fonema activa reflexament la musculatura adductora de la laringe. Cal fer-ho amb moderació per no generar tensió compensatòria excessiva.</p>
+    <div class="ex-meta">
+      <span class="meta-chip"><b>Freqüència:</b> 3–4×/setmana</span>
+      <span class="meta-chip"><b>Durada:</b> 5 min</span>
+      <span class="meta-chip"><b>Supervisió:</b> recomanada</span>
+    </div>
+    <table class="steps">
+      <tr><th>#</th><th>Exercici</th><th>Com fer-ho</th><th>Temps / repeticions</th></tr>
+      <tr><td class="step-n">1</td><td>Empènyer una paret</td><td>Amb les mans a la paret, empenyeu amb força mentre emeteu una vocal (/a/) de manera curta i clara.</td><td class="time">8 repeticions × 2 s</td></tr>
+      <tr><td class="step-n">2</td><td>Empènyer les mans juntes</td><td>Uniu les mans davant del pit i empenyeu-les entre elles mentre fonau una síl·laba.</td><td class="time">8 repeticions × 2 s</td></tr>
+      <tr><td class="step-n">3</td><td>Estirar cap avall d'una cadira</td><td>Assegut, agafeu el seient i estireu cap amunt mentre fonau, alliberant la tensió en acabar el so.</td><td class="time">6 repeticions × 2 s</td></tr>
+      <tr><td class="step-n">4</td><td>Transferència a parla funcional</td><td>Repetiu paraules curtes iniciades en vocal (ex: "ala", "oli") sense l'empenta física, mantenint la sensació d'adducció.</td><td class="time">10 paraules</td></tr>
+    </table>
+    <div class="caution">⚠ Eviteu si noteu dolor, tensió cervical excessiva o disfonia posterior a la pràctica. Interrompeu i consulteu el/la professional.</div>
+  </section>
+
+  <div class="divider"><svg viewBox="0 0 400 16" preserveAspectRatio="none"><path d="M0 8 H400" stroke-dasharray="1 8"/></svg></div>
+
+  <!-- 3. VFE -->
+  <section class="exercise" id="vfe">
+    <div class="ex-head">
+      <div class="ex-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c2-8 4-12 8-12s6 4 8 12" /><circle cx="12" cy="6" r="1.6"/></svg>
+      </div>
+      <div>
+        <p class="ex-num">03</p>
+        <h2 class="ex-title">Vocal Function Exercises (Stemple)</h2>
+      </div>
+    </div>
+    <p class="ex-goal">Programa estructurat d'escalfament vocal que millora la coordinació entre respiració i fonació i entrena la resistència muscular laríngia.</p>
+    <div class="ex-meta">
+      <span class="meta-chip"><b>Freqüència:</b> 2×/dia</span>
+      <span class="meta-chip"><b>Durada:</b> 6–8 min / sessió</span>
+      <span class="meta-chip"><b>To de referència:</b> nota còmoda del registre agut</span>
+    </div>
+    <table class="steps">
+      <tr><th>#</th><th>Exercici</th><th>Com fer-ho</th><th>Temps / repeticions</th></tr>
+      <tr><td class="step-n">1</td><td>Nota sostinguda en /i/</td><td>Inspireu profund i sosteniu /i/ tan llarg i suau com pugueu, a to còmode.</td><td class="time">2 repeticions, màx. 15–20 s</td></tr>
+      <tr><td class="step-n">2</td><td>Glissando ascendent</td><td>Amb /o/ suau ("knoll"), pugeu des del to més greu fins al més agut sense trencar el so.</td><td class="time">2 repeticions</td></tr>
+      <tr><td class="step-n">3</td><td>Glissando descendent</td><td>Igual però baixant del més agut al més greu.</td><td class="time">2 repeticions</td></tr>
+      <tr><td class="step-n">4</td><td>Notes sostingudes en escala</td><td>Sosteniu /o/ en cadascuna de 4–5 notes d'una escala musical, la més còmoda possible.</td><td class="time">2 sèries per nota, 8–10 s cadascuna</td></tr>
+    </table>
+  </section>
+
+  <div class="divider"><svg viewBox="0 0 400 16" preserveAspectRatio="none"><path d="M0 8 H400" stroke-dasharray="1 8"/></svg></div>
+
+  <!-- 4. Resonant voice -->
+  <section class="exercise" id="resonant">
+    <div class="ex-head">
+      <div class="ex-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7" stroke-dasharray="3 3"/></svg>
+      </div>
+      <div>
+        <p class="ex-num">04</p>
+        <h2 class="ex-title">Teràpia de veu ressonant (LMRVT)</h2>
+      </div>
+    </div>
+    <p class="ex-goal">Busca una sensació de vibració a la zona facial anterior (llavis, nas) que redueix l'impacte sobre les cordes mantenint una bona adducció, útil per parlar tot el dia sense fatiga.</p>
+    <div class="ex-meta">
+      <span class="meta-chip"><b>Freqüència:</b> diari</span>
+      <span class="meta-chip"><b>Durada:</b> 10 min</span>
+      <span class="meta-chip"><b>Progressió:</b> so → síl·laba → frase → conversa</span>
+    </div>
+    <table class="steps">
+      <tr><th>#</th><th>Exercici</th><th>Com fer-ho</th><th>Temps / repeticions</th></tr>
+      <tr><td class="step-n">1</td><td>"Mmm" bàsic</td><td>Sosteniu /m/ buscant vibració clara als llavis, sense esforç a la gola.</td><td class="time">5 repeticions × 10 s</td></tr>
+      <tr><td class="step-n">2</td><td>Síl·labes nasals-vocal</td><td>Encadeneu "mi-mi-mi", "mo-mo-mo", mantenint la vibració facial.</td><td class="time">10 sèries de 3 síl·labes</td></tr>
+      <tr><td class="step-n">3</td><td>Frases curtes ressonants</td><td>Digueu frases funcionals ("Em dic Maria", "Molt de gust") mantenint la sensació de vibració anterior.</td><td class="time">10 frases</td></tr>
+      <tr><td class="step-n">4</td><td>Lectura en veu alta</td><td>Llegiu un paràgraf curt intentant conservar la ressonància facial durant tot el discurs.</td><td class="time">2 minuts</td></tr>
+    </table>
+  </section>
+
+  <div class="divider"><svg viewBox="0 0 400 16" preserveAspectRatio="none"><path d="M0 8 H400" stroke-dasharray="1 8"/></svg></div>
+
+  <!-- 5. Respiratori -->
+  <section class="exercise" id="respiratori">
+    <div class="ex-head">
+      <div class="ex-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4c-3 2-3 8 0 10s2-6 0-10Z"/><path d="M16 4c3 2 3 8 0 10s-2-6 0-10Z"/><path d="M12 14v6"/></svg>
+      </div>
+      <div>
+        <p class="ex-num">05</p>
+        <h2 class="ex-title">Treball respiratori i de suport</h2>
+      </div>
+    </div>
+    <p class="ex-goal">Millorar el control de la pressió subglòtica redueix la necessitat de compensar amb tensió al coll o a la laringe.</p>
+    <div class="ex-meta">
+      <span class="meta-chip"><b>Freqüència:</b> diari, abans dels altres blocs</span>
+      <span class="meta-chip"><b>Durada:</b> 5 min</span>
+      <span class="meta-chip"><b>Posició:</b> assegut, esquena recta</span>
+    </div>
+    <table class="steps">
+      <tr><th>#</th><th>Exercici</th><th>Com fer-ho</th><th>Temps / repeticions</th></tr>
+      <tr><td class="step-n">1</td><td>Respiració costodiafragmàtica</td><td>Una mà al pit, l'altra a l'abdomen. Inspireu pel nas expandint l'abdomen, no el pit.</td><td class="time">6 respiracions lentes</td></tr>
+      <tr><td class="step-n">2</td><td>Inspiració-pausa-espiració controlada</td><td>Inspireu 4 s, mantingueu 2 s, espireu 6 s de manera fluida i silenciosa.</td><td class="time">6 cicles</td></tr>
+      <tr><td class="step-n">3</td><td>Espiració sonora sostinguda</td><td>Espireu fent /s/ o /f/ el més llarg i constant possible, sense forçar al final.</td><td class="time">4 repeticions</td></tr>
+      <tr><td class="step-n">4</td><td>Coordinació aire-veu</td><td>Inspireu còmodament i emeteu una frase curta sense quedar-vos sense aire ni forçar al final.</td><td class="time">6 frases</td></tr>
+    </table>
+  </section>
+
+  <div class="divider"><svg viewBox="0 0 400 16" preserveAspectRatio="none"><path d="M0 8 H400" stroke-dasharray="1 8"/></svg></div>
+
+  <!-- 6. Massatge -->
+  <section class="exercise" id="massatge">
+    <div class="ex-head">
+      <div class="ex-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14c0-5 3-9 6-9s6 4 6 9"/><path d="M4 14h16"/><path d="M7 18h10"/></svg>
+      </div>
+      <div>
+        <p class="ex-num">06</p>
+        <h2 class="ex-title">Massatge i relaxació laríngia manual</h2>
+      </div>
+    </div>
+    <p class="ex-goal">Redueix la tensió muscular perilaríngia que sol aparèixer com a compensació de la insuficiència glòtica (hiperfunció).</p>
+    <div class="ex-meta">
+      <span class="meta-chip"><b>Freqüència:</b> diari</span>
+      <span class="meta-chip"><b>Durada:</b> 3–5 min</span>
+      <span class="meta-chip"><b>Pressió:</b> suau, mai dolorosa</span>
+    </div>
+
+    <div class="diagram-legend">
+      <div class="leg-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#D9A441"/></svg>
+        Punt de contacte dels dits
+      </div>
+      <div class="leg-item">
+        <svg viewBox="0 0 24 24"><path d="M4 12h13" stroke="#0B3D3E" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/></svg>
+        Direcció del moviment
+      </div>
+    </div>
+
+    <div class="massage-diagrams">
+
+      <!-- Diagrama 1: Suprahioïdal - moviment circular sota la barbeta -->
+      <div class="diagram-card">
+        <span class="d-num">1</span>
+        <svg viewBox="0 0 160 200">
+          <path d="M10 190 Q40 140 58 130 L102 130 Q120 140 150 190" fill="none" stroke="#0B3D3E" stroke-width="2.5"/>
+          <rect x="58" y="35" width="44" height="95" rx="16" fill="#DCEAE8" stroke="#0B3D3E" stroke-width="2.5"/>
+          <ellipse cx="80" cy="26" rx="27" ry="19" fill="#DCEAE8" stroke="#0B3D3E" stroke-width="2.5"/>
+          <circle cx="70" cy="46" r="4" fill="#D9A441"/>
+          <circle cx="80" cy="49" r="4" fill="#D9A441"/>
+          <circle cx="90" cy="46" r="4" fill="#D9A441"/>
+          <path d="M65 58 A16 12 0 1 1 95 58" fill="none" stroke="#0B3D3E" stroke-width="2" marker-end="url(#arrowhead)"/>
+          <text x="80" y="185" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#4C6560">2-3 dits junts</text>
+        </svg>
+        <div class="d-label">Just sota la barbeta<br>(múscul suprahioïdal)<br>cercles suaus</div>
+      </div>
+
+      <!-- Diagrama 2: Os hioides - pinça amb polze i índex -->
+      <div class="diagram-card">
+        <span class="d-num">2</span>
+        <svg viewBox="0 0 160 200">
+          <path d="M10 190 Q40 140 58 130 L102 130 Q120 140 150 190" fill="none" stroke="#0B3D3E" stroke-width="2.5"/>
+          <rect x="58" y="35" width="44" height="95" rx="16" fill="#DCEAE8" stroke="#0B3D3E" stroke-width="2.5"/>
+          <ellipse cx="80" cy="26" rx="27" ry="19" fill="#DCEAE8" stroke="#0B3D3E" stroke-width="2.5"/>
+          <rect x="66" y="63" width="28" height="9" rx="4.5" fill="#F5F7F6" stroke="#0B3D3E" stroke-width="1.6"/>
+          <circle cx="62" cy="67" r="5" fill="#D9A441"/>
+          <circle cx="98" cy="67" r="5" fill="#D9A441"/>
+          <path d="M62 67 q-6 -8 -2 -16" fill="none" stroke="#0B3D3E" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+          <path d="M98 67 q6 -8 2 -16" fill="none" stroke="#0B3D3E" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+          <path d="M70 80 q10 6 20 0" fill="none" stroke="#0B3D3E" stroke-width="1.8" stroke-dasharray="2 3" marker-end="url(#arrowhead)"/>
+          <path d="M90 80 q-10 6 -20 0" fill="none" stroke="#0B3D3E" stroke-width="1.8" stroke-dasharray="2 3" marker-end="url(#arrowhead)"/>
+          <text x="50" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#4C6560">polze</text>
+          <text x="112" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#4C6560">índex</text>
+        </svg>
+        <div class="d-label">Os hioides, just sota la mandíbula<br>pinça polze-índex,<br>bàscula lateral suau</div>
+      </div>
+
+      <!-- Diagrama 3: Laringe (cartílag tiroide) - lateral -->
+      <div class="diagram-card">
+        <span class="d-num">3</span>
+        <svg viewBox="0 0 160 200">
+          <path d="M10 190 Q40 140 58 130 L102 130 Q120 140 150 190" fill="none" stroke="#0B3D3E" stroke-width="2.5"/>
+          <rect x="58" y="35" width="44" height="95" rx="16" fill="#DCEAE8" stroke="#0B3D3E" stroke-width="2.5"/>
+          <ellipse cx="80" cy="26" rx="27" ry="19" fill="#DCEAE8" stroke="#0B3D3E" stroke-width="2.5"/>
+          <path d="M72 92 Q80 100 88 92 L86 108 Q80 113 74 108 Z" fill="#F5F7F6" stroke="#0B3D3E" stroke-width="1.6"/>
+          <circle cx="63" cy="99" r="5" fill="#D9A441"/>
+          <circle cx="97" cy="99" r="5" fill="#D9A441"/>
+          <path d="M63 99 h-16" fill="none" stroke="#0B3D3E" stroke-width="2.2" marker-end="url(#arrowhead)"/>
+          <path d="M97 99 h16" fill="none" stroke="#0B3D3E" stroke-width="2.2" marker-end="url(#arrowhead)"/>
+          <text x="80" y="185" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#4C6560">nou de dalt (Adam)</text>
+        </svg>
+        <div class="d-label">Cartílag tiroide, al mig del coll<br>2 dits a banda i banda<br>dreta ↔ esquerra</div>
+      </div>
+
+      <!-- Diagrama 4: SCM lateral - moviment descendent -->
+      <div class="diagram-card">
+        <span class="d-num">4</span>
+        <svg viewBox="0 0 160 200">
+          <path d="M10 190 Q40 140 58 130 L102 130 Q120 140 150 190" fill="none" stroke="#0B3D3E" stroke-width="2.5"/>
+          <rect x="58" y="35" width="44" height="95" rx="16" fill="#DCEAE8" stroke="#0B3D3E" stroke-width="2.5"/>
+          <ellipse cx="80" cy="26" rx="27" ry="19" fill="#DCEAE8" stroke="#0B3D3E" stroke-width="2.5"/>
+          <circle cx="48" cy="52" r="4.5" fill="#D9A441"/>
+          <path d="M48 56 Q42 90 44 122" fill="none" stroke="#0B3D3E" stroke-width="2.2" marker-end="url(#arrowhead)"/>
+          <circle cx="112" cy="52" r="4.5" fill="#D9A441"/>
+          <path d="M112 56 Q118 90 116 122" fill="none" stroke="#0B3D3E" stroke-width="2.2" marker-end="url(#arrowhead)"/>
+          <text x="80" y="185" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#4C6560">de rere l'orella al coll</text>
+        </svg>
+        <div class="d-label">Laterals del coll (ECM)<br>des de la base del crani<br>fins a l'espatlla</div>
+      </div>
+
+    </div>
+
+    <table class="steps">
+      <tr><th>#</th><th>Zona</th><th>Com fer-ho</th><th>Temps</th></tr>
+      <tr><td class="step-n">1</td><td>Múscul suprahioïdal (sota la barbeta)</td><td>Amb els dits, feu petits cercles suaus sota la barbeta cap enrere i endavant.</td><td class="time">30–40 s</td></tr>
+      <tr><td class="step-n">2</td><td>Os hioides (lateral)</td><td>Sostingueu suaument l'os hioides entre polze i índex i mobilitzeu-lo lleugerament d'un costat a l'altre.</td><td class="time">30 s</td></tr>
+      <tr><td class="step-n">3</td><td>Laringe (moviment lateral)</td><td>Amb dos dits als costats del cartílag tiroide, mobilitzeu-lo suaument dreta-esquerra sense prémer.</td><td class="time">30 s</td></tr>
+      <tr><td class="step-n">4</td><td>Base del crani / esternoclidomastoïdal</td><td>Massatgeu amb pressió lleugera els músculs laterals del coll de dalt a baix.</td><td class="time">1 minut per costat</td></tr>
+    </table>
+  </section>
+
+  <div class="divider"><svg viewBox="0 0 400 16" preserveAspectRatio="none"><path d="M0 8 H400" stroke-dasharray="1 8"/></svg></div>
+
+  <!-- 7. Atacs glòtics -->
+  <section class="exercise" id="atacs">
+    <div class="ex-head">
+      <div class="ex-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v5"/><circle cx="12" cy="16" r=".6" fill="currentColor"/></svg>
+      </div>
+      <div>
+        <p class="ex-num">07</p>
+        <h2 class="ex-title">Atacs glòtics durs controlats</h2>
+      </div>
+    </div>
+    <p class="ex-goal">Reforcen puntualment l'adducció de les cordes en casos molt seleccionats. <strong>No formen part de la pràctica diària habitual</strong> i només s'apliquen si el/la professional ho indica expressament.</p>
+    <div class="ex-meta">
+      <span class="meta-chip"><b>Freqüència:</b> només si prescrit</span>
+      <span class="meta-chip"><b>Durada:</b> 2–3 min</span>
+      <span class="meta-chip"><b>Supervisió:</b> obligatòria</span>
+    </div>
+    <table class="steps">
+      <tr><th>#</th><th>Exercici</th><th>Com fer-ho</th><th>Temps / repeticions</th></tr>
+      <tr><td class="step-n">1</td><td>Vocal aïllada amb atac net</td><td>Emeteu una vocal breu (/a/) començant el so de manera clara i immediata, sense bufar aire abans.</td><td class="time">5 repeticions</td></tr>
+      <tr><td class="step-n">2</td><td>Sèrie vocàlica</td><td>Repetiu /a/-/a/-/a/ amb atacs curts i clars, separats per petites pauses.</td><td class="time">4 sèries de 3</td></tr>
+      <tr><td class="step-n">3</td><td>Transferència a paraula</td><td>Paraules iniciades en vocal ("aigua", "os") amb atac clar a l'inici.</td><td class="time">6 paraules</td></tr>
+    </table>
+    <div class="caution">⚠ Un ús excessiu o mal indicat d'aquest exercici pot generar hiperfunció i empitjorar la veu. Realitzeu-lo únicament sota indicació i seguiment directe d'un/a logopeda.</div>
+  </section>
+
+  <div class="divider"><svg viewBox="0 0 400 16" preserveAspectRatio="none"><path d="M0 8 H400" stroke-dasharray="1 8"/></svg></div>
+
+  <div class="weekly" style="background:var(--teal-light);border-color:transparent;">
+    <h2 style="font-family:'Fraunces',serif;color:var(--teal);margin-bottom:8px;">Senyals d'alerta per aturar la pràctica</h2>
+    <ul style="margin:0;padding-left:20px;color:var(--ink);font-size:14.5px;line-height:1.7;">
+      <li>Dolor a la gola, coll o mandíbula durant o després dels exercicis</li>
+      <li>Veu més ronca o cansada del que era abans de començar</li>
+      <li>Sensació de nus o pressió persistent a la gola</li>
+      <li>Pèrdua de veu (afonia) després de la pràctica</li>
+    </ul>
+    <p style="font-size:13.5px;color:var(--muted);margin-top:14px;margin-bottom:0;">Si apareix algun d'aquests signes, atureu-vos i consulteu el/la vostre/a logopeda o metge/essa ORL.</p>
+  </div>
+
+</main>
+
+<footer>
+  Guia de suport per a pràctica domiciliària · No substitueix la valoració professional individualitzada.
+</footer>
+
+</body>
+</html>
